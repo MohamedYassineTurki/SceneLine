@@ -443,7 +443,7 @@ fieldset.plain > legend { padding: 0 0 6px; font-size: .875rem; font-weight: 500
 .stage-video { position: relative; width: 100%; border-radius: var(--radius-md); overflow: hidden; background: #000; container-type: inline-size; }
 .stage-video video { width: 100%; display: block; }
 .tag-now, .tag-prov { position: absolute; display: inline-flex; align-items: center; gap: .55em; padding: .45em .8em .45em .55em; border-radius: .4em; font-size: max(2.8cqw, 11px); line-height: 1.1; white-space: nowrap; max-width: 90%; overflow: hidden; text-overflow: ellipsis; }
-.tag-now { left: 5%; top: 5%; background: var(--marker); color: var(--ink); font-weight: 600; }
+.tag-now { left: 4%; top: 5%; gap: .35em; padding: .3em .45em .3em .35em; font-size: max(2cqw, 10px); background: var(--marker); color: var(--ink); font-weight: 700; opacity: .9; }
 .tag-prov { left: 5%; bottom: 64px; background: var(--ink); color: #fff; font-weight: 500; }
 .tag-now::before, .tag-prov::before { content: ""; flex: none; width: 1.2em; height: 1.2em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='7' y='11' width='50' height='42' rx='9' fill='none' stroke='%231d1d1f' stroke-width='7'/%3E%3Crect x='31' y='29' width='17' height='14' rx='3' fill='%231d1d1f'/%3E%3C/svg%3E") center / contain no-repeat; }
 .tag-prov::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='7' y='11' width='50' height='42' rx='9' fill='none' stroke='white' stroke-width='7'/%3E%3Crect x='31' y='29' width='17' height='14' rx='3' fill='%23ffcc00'/%3E%3C/svg%3E"); }

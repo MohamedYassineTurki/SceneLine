@@ -25,6 +25,6 @@ Seule la **révision approuvée** reçoit un rendu ; il lui est lié par son emp
 ## Relevé des modifications
 Produit, support, intervalle, révision et empreinte, **approbateur et date**, **outil qui a produit l'image**
 (`generated_by_sceneline: false`), empreinte du prompt, audio, recalage, avertissements. Dans le lecteur,
-l'étiquette **« Placement virtuel · Produit »** reste affichée pendant tout le placement.
+le pictogramme **« P »** (« Placement virtuel · Produit » au survol) reste affiché pendant tout le placement.
 
 📖 Détails : [docs/etapes/4-integration.md](../../docs/etapes/4-integration.md)

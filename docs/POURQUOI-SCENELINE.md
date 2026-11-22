@@ -27,7 +27,7 @@ et **après** la génération :
 | Consentement | Implicite | **Explicite** à chaque envoi de données |
 | Énergie | Générations d'essai | **Une génération par placement approuvé**, rien de plus |
 | Synchronisation | Le plan généré dérive | **Recalage** sur le rythme du dialogue d'origine |
-| Le spectateur | Non informé | **Étiquette** « Placement virtuel » + relevé des modifications |
+| Le spectateur | Non informé | **Pictogramme « P »** de placement + relevé des modifications |
 
 ## Ce qui rend la solution intelligente
 

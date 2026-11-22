@@ -37,7 +37,7 @@
       where: [["Scènes protégées", 1, "guard-section"], ["Produit écarté par le Guard", 2, "proposals-card"]],
       limit: "La détection d’une scène sensible repose sur Gemini et peut se tromper : le réalisateur tranche."},
     transparence: {name: "La transparence", q: "Le public sait-il ce qui a été généré par l’IA ?", status: "En place",
-      does: ["Dans le lecteur, la version éditée porte l’étiquette « Placement virtuel · [Produit] » pendant toute la durée du placement.",
+      does: ["Dans le lecteur, la version éditée porte le pictogramme « P » de placement pendant toute la durée du placement (le nom du produit au survol), discret pour le spectateur.",
         "La fiche de la comparaison et le Relevé des modifications indiquent que l’image vient d’un outil externe (« Aperçu illustratif réalisé avec un outil externe »), et listent chaque placement, produit, support, intervalle, empreinte, approbateur, date, outil, audio et avertissements. SceneLine n’a pas généré l’image.",
         "Des repères jaunes montrent où la vidéo a été modifiée."],
       where: [["Comparaison et étiquettes", 4, "cmp-player"], ["Repères sur la frise", 1, "videomap"]],

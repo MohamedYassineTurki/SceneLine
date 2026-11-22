@@ -835,7 +835,10 @@
         if (playhead) playhead.style.left = video.currentTime * 1000 / span * 100 + "%";
         const inside = mode === "edited" && video.currentTime * 1000 >= record.marker.start_ms && video.currentTime * 1000 <= record.marker.end_ms;
         get("cmp-now").hidden = !inside;
-        get("cmp-now").textContent = "Placement virtuel · " + record.product_name;
+        const tag = get("cmp-now");
+        tag.textContent = "P";
+        tag.title = "Placement virtuel · " + record.product_name;
+        tag.setAttribute("aria-label", tag.title);
       };
     }
   }

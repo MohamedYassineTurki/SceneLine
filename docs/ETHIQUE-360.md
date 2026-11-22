@@ -68,7 +68,7 @@ flowchart LR
 
 | Mécanisme | Où dans le code |
 |---|---|
-| Étiquette **« Placement virtuel · [Produit] »** dans le lecteur pendant toute la durée du placement | [`web/compare.js`](../src/web/compare.js) |
+| Pictogramme **« P »** de placement dans le lecteur pendant toute la durée du placement (« Placement virtuel · [Produit] » au survol), discret pour ne pas gêner le spectateur | [`web/compare.js`](../src/web/compare.js) |
 | **Relevé des modifications** : produit, intervalle, empreinte, approbateur, date, outil, audio, avertissements, `generated_by_sceneline: false` | [`integration/render.py`](../src/integration/render.py) |
 | Repères jaunes sur la frise : où la vidéo a été modifiée | [`web/compare.js`](../src/web/compare.js) |
 | Chaque proposition explique **pourquoi** cette surface, ce produit, ce risque | [`web/products.js`](../src/web/products.js) |

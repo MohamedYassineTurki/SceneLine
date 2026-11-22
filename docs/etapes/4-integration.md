@@ -7,7 +7,7 @@
 
 ## Ce que voit le producteur
 - Un lecteur **Original / Version éditée** sur le même extrait, avec une frise où le placement est surligné en jaune.
-- Dans la version éditée, l'étiquette **« Placement virtuel · [Produit] »** reste affichée pendant toute la durée
+- Dans la version éditée, le pictogramme **« P »** (logo SceneLine + P, « Placement virtuel · [Produit] » au survol) reste affiché pendant toute la durée
   du placement.
 - Une fiche qui détaille l'outil utilisé, l'approbateur, la date, le recalage et les empreintes.
 - Le **relevé des modifications** (JSON) à joindre à la version éditée.

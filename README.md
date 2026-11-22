@@ -37,7 +37,7 @@
 
 <div align="center">
 <img src="docs/media/etape-4.jpg" alt="Version éditée : la bouteille Badoit générée par Kling AI dans la cuisine, avec l'étiquette Placement virtuel" width="80%"><br>
-<sub>Étape 4 · la version éditée, avec l'étiquette « Placement virtuel » et le repère jaune de l'intervalle modifié.</sub>
+<sub>Étape 4 · la version éditée, avec l'étiquette de placement et le repère jaune de l'intervalle modifié.</sub>
 </div>
 
 ---
@@ -190,7 +190,7 @@ engagement à l'endroit où le vérifier).
 | ⚖️ **Droits** | Deux autorisations obligatoires à l'import ; provenance et licence exigées pour chaque visuel ; accord par placement avant tout envoi à Kling |
 | 🔒 **Données** | Plans et images calculés en local, transcription locale du français (la darija et l'arabe, au choix, par Gemini) ; scènes protégées jamais envoyées ; clé Kling de SceneLine gardée sur le serveur, jamais affichée ; appels et images envoyées affichés |
 | 🌐 **Cultures et langues** | Cultural Integrity Guard (historique, culturel, narratif, sensibilité, intention artistique) ; cohérence géographique ; **la langue ne décide jamais du pays** ; la **darija** transcrite pour de vrai, pas réinventée en français ; testé sur une série française **et** une série tunisienne |
-| 👁 **Transparence** | Étiquette « Placement virtuel · Produit » ; relevé des modifications (outil, approbateur, empreintes) ; chaque proposition explique son *pourquoi* |
+| 👁 **Transparence** | Pictogramme « P » de placement (le nom du produit au survol) ; relevé des modifications (outil, approbateur, empreintes) ; chaque proposition explique son *pourquoi* |
 | 🌱 **Planète** | Aucune génération spéculative ; calcul lourd local ; modèle léger pour les volumes ; scores mis en cache |
 
 ➡️ Chaque mécanisme, avec la fonction qui l'implémente : [`docs/ETHIQUE-360.md`](docs/ETHIQUE-360.md)
