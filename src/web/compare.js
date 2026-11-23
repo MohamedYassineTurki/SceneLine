@@ -662,6 +662,7 @@
       };
       actions.append(open, drop);
       card.append(actions);
+      if (data.broadcast && data.broadcast[proposal.id]) card.append(adviceBlock(proposal, data.broadcast[proposal.id]));
       const options = node("details", null, "disclosure");
       options.append(node("summary", "Options de l’extrait"));
       const inner = node("div", null, "disclosure-body");
@@ -734,6 +735,42 @@
     return card;
   }
 
+  const LEVELS = {ok: "En place", interdit: "À retirer", encadre: "À vérifier", conseil: "Conseil", mention: "Proposition"};
+
+  function adviceBlock(proposal, advice) {
+    const box = node("section", null, "advice");
+    box.setAttribute("aria-label", "Conseils au producteur avant diffusion");
+    box.append(node("h3", "Avant diffusion · Conseils au producteur"),
+      node("p", "Des repères sur la loi et la santé du public, calculés par des règles fixes à partir du produit et de la scène.", "muted"));
+    const list = node("ul", null, "advice-list");
+    for (const entry of advice.items) {
+      const li = node("li", null, "advice-item level-" + entry.level);
+      const top = node("div", null, "advice-top");
+      top.append(node("span", LEVELS[entry.level] || entry.level, "advice-level"), node("b", entry.title));
+      li.append(top, node("p", entry.text));
+      if (entry.level === "mention") {
+        const quote = node("p", "« " + advice.health_note.text + " »", "advice-quote");
+        const label = node("label", null, "check-row advice-toggle");
+        const box2 = node("input"); box2.type = "checkbox"; box2.checked = advice.health_note.enabled;
+        const text = node("span", "Afficher la mention dans le lecteur pendant le placement");
+        label.append(box2, text);
+        box2.onchange = async () => {
+          box2.disabled = true;
+          try {
+            await call("/proposals/" + proposal.id + "/health-note", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({enabled: box2.checked})});
+            await window.reloadProject();
+          } catch (error) { box2.checked = !box2.checked; li.append(node("p", error.message, "badge reject")); }
+          box2.disabled = false;
+        };
+        li.append(quote, label);
+      }
+      if (entry.source) li.append(node("small", "Source : " + entry.source));
+      list.append(li);
+    }
+    box.append(list, node("p", advice.disclaimer, "note-line"));
+    return box;
+  }
+
   /* ---------------------------------------------------------------- comparaison */
 
   function setMode(next, data, keepTime = true) {
@@ -763,6 +800,7 @@
     if (mode === "original") {
       caption.textContent = "Version originale : aucune modification. L’intervalle approuvé est " + ms(record.source_interval.start_ms) + " – " + ms(record.source_interval.end_ms) + " dans la vidéo source.";
       get("cmp-now").hidden = true;
+      get("cmp-health").hidden = true;
       return;
     }
     const marker = node("button", null, "marker");
@@ -835,6 +873,10 @@
         if (playhead) playhead.style.left = video.currentTime * 1000 / span * 100 + "%";
         const inside = mode === "edited" && video.currentTime * 1000 >= record.marker.start_ms && video.currentTime * 1000 <= record.marker.end_ms;
         get("cmp-now").hidden = !inside;
+        const health = data.broadcast && data.broadcast[selected] && data.broadcast[selected].health_note;
+        const note = get("cmp-health");
+        note.hidden = !(inside && health && health.enabled);
+        if (health) note.textContent = health.text;
         const tag = get("cmp-now");
         tag.textContent = "P";
         tag.title = "Placement virtuel · " + record.product_name;

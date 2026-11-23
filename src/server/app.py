@@ -14,7 +14,7 @@ from video_analyzer.review import gemini_keys, replace_json
 from video_analyzer.understand import PRIMARY_MODEL as DEFAULT_GEMINI_MODEL
 from product_matcher import catalog
 from video_analyzer import context as project_context
-from producer_review import decisions
+from producer_review import broadcast, decisions
 from cultural_guard import guard
 from product_matcher import matching
 from generation import kit
@@ -217,7 +217,8 @@ def matching_view(folder):
     return dict(data, status=matching_status(folder), context=project_context.load_context(folder),
                 catalog=[catalog.public(p) for p in catalog.load_catalog(folder)["products"]],
                 catalog_version=catalog.load_catalog(folder)["version"],
-                renders=render.renders(folder), kits=kit.kits(folder), external_label=render.EXTERNAL_LABEL,
+                renders=render.renders(folder), broadcast=broadcast.advice(folder), kits=kit.kits(folder),
+                external_label=render.EXTERNAL_LABEL,
                 labels={"categories": catalog.CATEGORIES, "modes": catalog.MODES})
 
 @app.get("/api/jobs/<job_id>/project")
@@ -486,6 +487,16 @@ def delete_render(job_id, proposal_id):
     except render.RenderError as error:
         return jsonify(message=str(error)), error.status
 
+@app.post("/api/jobs/<job_id>/proposals/<proposal_id>/health-note")
+def health_note(job_id, proposal_id):
+    body = request.get_json(silent=True) or {}
+    folder = ready_job(job_id)
+    try:
+        broadcast.set_health_note(folder, proposal_id, body.get("enabled"), body.get("by", ""))
+    except KeyError:
+        return jsonify(message="Aucun résultat intégré pour ce placement."), 404
+    return jsonify(broadcast.advice(folder)[proposal_id])
+
 @app.post("/api/jobs/<job_id>/proposals/<proposal_id>/reassemble")
 def reassemble(job_id, proposal_id):
     body = request.get_json(silent=True) or {}
@@ -496,7 +507,10 @@ def reassemble(job_id, proposal_id):
 
 @app.get("/api/jobs/<job_id>/modifications.json")
 def modifications(job_id):
-    response = jsonify(render.modification_log(ready_job(job_id)))
+    folder = ready_job(job_id)
+    log = render.modification_log(folder)
+    log["conseils_avant_diffusion"] = broadcast.advice(folder)
+    response = jsonify(log)
     response.headers["Content-Disposition"] = "attachment; filename=releve-des-modifications.json"
     return response
 

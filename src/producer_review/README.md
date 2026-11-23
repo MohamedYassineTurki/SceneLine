@@ -8,6 +8,7 @@
 |---|---|
 | [`decisions.py`](decisions.py) | Crée et révise les propositions à partir de l'appariement, enregistre les décisions, applique les ajustements |
 | [`revision_digest.py`](revision_digest.py) | Calcule et vérifie l'empreinte canonique d'une révision, avec compatibilité des anciennes décisions |
+| [`broadcast.py`](broadcast.py) | Conseils au producteur avant diffusion (étape 4) : repères sur la loi et la santé du public, calculés par des règles fixes, et mention santé proposée dans le lecteur |
 
 ## Le cycle d'une proposition
 

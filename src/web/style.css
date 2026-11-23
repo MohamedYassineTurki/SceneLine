@@ -563,3 +563,24 @@ details.gen-part > summary { cursor: pointer; font-weight: 600; margin-bottom: 8
 .run-figure figcaption { font-size: .8125rem; color: var(--ink-2); margin-top: 4px; }
 .run-media { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 .run-video { width: 100%; border-radius: 10px; border: var(--border); display: block; background: #000; }
+
+/* étape 4 · conseils avant diffusion */
+.advice { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: var(--border); }
+.advice h3 { margin: 0; font-size: 1.0625rem; }
+.advice > .muted { margin: 0; }
+.advice-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.advice-item { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: var(--border); border-left: 4px solid var(--rule-strong); border-radius: var(--radius-md); background: var(--surface); }
+.advice-item p { margin: 0; font-size: .875rem; color: var(--ink-2); }
+.advice-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.advice-level { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; font-size: .75rem; font-weight: 600; background: var(--sunken); color: var(--ink-2); }
+.advice-item.level-ok { border-left-color: var(--risk-faible-fill); }
+.advice-item.level-ok .advice-level { background: var(--risk-faible-wash); color: var(--risk-faible-text); }
+.advice-item.level-interdit { border-left-color: var(--risk-eleve-fill); }
+.advice-item.level-interdit .advice-level { background: var(--risk-eleve-wash); color: var(--risk-eleve-text); }
+.advice-item.level-encadre, .advice-item.level-conseil { border-left-color: var(--risk-moyen-fill); }
+.advice-item.level-encadre .advice-level, .advice-item.level-conseil .advice-level { background: var(--risk-moyen-wash); color: var(--risk-moyen-text); }
+.advice-item.level-mention { border-left-color: var(--accent); }
+.advice-item.level-mention .advice-level { background: var(--accent-wash); color: var(--accent); }
+.advice-item p.advice-quote { font-style: italic; color: var(--ink); }
+.advice-toggle { font-size: .875rem; }
+.tag-health { position: absolute; left: 50%; bottom: 17%; transform: translateX(-50%); max-width: 86%; padding: .35em .8em; border-radius: .4em; background: rgba(0, 0, 0, .62); color: #fff; font-size: max(1.5cqw, 10px); line-height: 1.3; text-align: center; }
